@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="北京友谊宾馆团客入住指南，包含早餐安排、WiFi连接、设施使用等信息">
+<title>北京友谊宾馆-团客入住指南</title>
+<style>
+:root {
+    --primary-color: #1a6a9e;
+    --secondary-color: #0d4d7a;
+    --accent-color: #d4af37;
+    --light-bg: #f5f7fa;
+    --white: #ffffff;
+    --shadow-light: rgba(0, 0, 0, 0.08);
+    --shadow-medium: rgba(0, 0, 0, 0.12);
+}
+
+body {
+    font-family: 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif;
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+    background: var(--light-bg);
+    line-height: 1.6;
+    color: #333;
+}
+
+.header {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    padding: 30px 25px;
+    border-radius: 15px;
+    text-align: center;
+    margin-bottom: 30px;
+    box-shadow: 0 6px 20px rgba(26, 106, 158, 0.25);
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none"/><path d="M20,20 Q50,5 80,20 T100,50 T80,80 T50,95 T20,80 T0,50 T20,20 Z" fill="white" opacity="0.05"/></svg>');
+    pointer-events: none;
+}
+
+.header h1 {
+    margin: 0 0 10px 0;
+    font-size: 2.3rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.header h2 {
+    margin: 0;
+    font-weight: normal;
+    opacity: 0.9;
+    font-size: 1.3rem;
+}
+
+.quick-nav {
+    background: var(--white);
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin: 20px 0 30px;
+    box-shadow: 0 3px 10px var(--shadow-light);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    position: sticky;
+    top: 10px;
+    z-index: 100;
+    transition: all 0.3s ease;
+}
+
+.quick-nav.sticky {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    top: 20px;
+}
+
+.quick-nav a {
+    color: var(--primary-color);
+    text-decoration: none;
+    padding: 8px 16px;
+    border: 1px solid var(--primary-color);
+    border-radius: 20px;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.quick-nav a:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(26, 106, 158, 0.2);
+}
+
+.quick-nav a i {
+    font-size: 0.9rem;
+}
+
+.section {
+    background: var(--white);
+    padding: 28px;
+    margin: 28px 0;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px var(--shadow-light);
+    border-left: 5px solid var(--accent-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+.section:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px var(--shadow-medium);
+}
+
+.section h3 {
+    color: var(--primary-color);
+    margin-top: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 12px;
+    font-size: 1.4rem;
+}
+
+.section h3::before {
+    font-size: 1.6rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    border: 1px solid #eaeaea;
+}
+
+th, td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+}
+
+th {
+    background: #e6f2f9;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover {
+    background-color: #f9f9f9;
+}
+
+.footer {
+    margin-top: 50px;
+    text-align: center;
+    color: #666;
+    font-size: 0.9rem;
+    padding-top: 25px;
+    border-top: 1px solid #e0e0e0;
+    line-height: 1.8;
+}
+
+ul {
+    padding-left: 22px;
+    margin: 18px 0;
+}
+
+li {
+    margin-bottom: 10px;
+    padding-left: 5px;
+    position: relative;
+}
+
+li b {
+    color: var(--primary-color);
+}
+
+.section p {
+    margin: 12px 0;
+}
+
+.section-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--accent-color), transparent);
+    margin: 15px 0;
+}
+
+.important-note {
+    background: #fff9e6;
+    border-left: 4px solid #ffc107;
+    padding: 15px;
+    margin: 18px 0;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    box-shadow: 0 2px 5px rgba(255, 193, 7, 0.1);
+}
+
+.important-note b {
+    color: #856404;
+}
+
+/* 回到顶部按钮 */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--primary-color);
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 12px rgba(26, 106, 158, 0.3);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    z-index: 1000;
+    border: 2px solid white;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background: var(--secondary-color);
+    transform: translateY(-3px) scale(1.1);
+    box-shadow: 0 6px 16px rgba(26, 106, 158, 0.4);
+}
+
+/* 活动指示器 */
+.active-indicator {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    background: var(--accent-color);
+    color: white;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.section.active .active-indicator {
+    opacity: 1;
+}
+
+/* 打印样式 */
+@media print {
+    body {
+        background: white;
+        padding: 10px;
+        max-width: 100%;
+    }
+    .header {
+        box-shadow: none;
+        background: var(--primary-color);
+        padding: 20px;
+    }
+    .section {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        padding: 20px;
+        margin: 20px 0;
+    }
+    .section:hover {
+        transform: none;
+        box-shadow: none;
+    }
+    .footer {
+        border-top: 1px solid #ccc;
+    }
+    .quick-nav, .back-to-top, .active-indicator {
+        display: none;
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+    .header {
+        padding: 25px 15px;
+        border-radius: 12px;
+    }
+    .header h1 {
+        font-size: 1.9rem;
+    }
+    .header h2 {
+        font-size: 1.2rem;
+    }
+    .section {
+        padding: 22px 18px;
+        margin: 22px 0;
+    }
+    .section h3 {
+        font-size: 1.3rem;
+    }
+    table {
+        display: block;
+        overflow-x: auto;
+        font-size: 0.95rem;
+    }
+    th, td {
+        padding: 12px 10px;
+        min-width: 100px;
+    }
+    .quick-nav {
+        padding: 12px 15px;
+        gap: 8px;
+        top: 5px;
+        margin: 20px 0 25px;
+    }
+    .quick-nav a {
+        padding: 6px 12px;
+        font-size: 0.85rem;
+    }
+    .back-to-top {
+        bottom: 20px;
+        right: 20px;
+        width: 45px;
+        height: 45px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 1.7rem;
+    }
+    .header h2 {
+        font-size: 1.1rem;
+    }
+    .section h3 {
+        font-size: 1.2rem;
+        flex-wrap: wrap;
+    }
+    .quick-nav {
+        position: static;
+        top: auto;
+    }
+}
+</style>
+</head>
+<body>
+<div class="header">
+    <h1>🏨 北京友谊宾馆</h1>
+    <h2>团客入住指南</h2>
+</div>
+
+<div class="quick-nav" id="quickNav">
+    <a href="#breakfast"><i>🍽️</i>早餐安排</a>
+    <a href="#wifi"><i>📶</i>WiFi连接</a>
+    <a href="#facilities"><i>🏊</i>设施使用</a>
+    <a href="#room"><i>🚿</i>房间设备</a>
+    <a href="#takeout"><i>🍱</i>外卖服务</a>
+    <a href="#contact"><i>📞</i>联系服务</a>
+</div>
+
+<div class="section" id="breakfast">
+    <div class="active-indicator"></div>
+    <h3>🍽️ 1. 早餐安排</h3>
+    <p><b>时间:</b> 6:30-10:00 | <b>地点:</b> 友谊宫一层咖啡厅 | <b>方式:</b> 凭房卡用餐</p>
+    <div class="section-divider"></div>
+    <table>
+        <tr>
+            <th>宾客类型</th>
+            <th>费用标准</th>
+            <th>备注</th>
+        </tr>
+        <tr>
+            <td>1.2米以下儿童</td>
+            <td>免费</td>
+            <td>无需购票</td>
+        </tr>
+        <tr>
+            <td>1.2-1.4米儿童</td>
+            <td>49元/份</td>
+            <td>餐厅凭房卡用餐</td>
+        </tr>
+        <tr>
+            <td>1.4米以上及成人</td>
+            <td>98元/份</td>
+            <td>餐厅凭房卡用餐</td>
+        </tr>
+    </table>
+    <div class="important-note">
+        <b>温馨提示：</b>早餐高峰期（8:00-9:30）用餐人数较多，建议错峰用餐。
+    </div>
+</div>
+
+<div class="section" id="wifi">
+    <div class="active-indicator"></div>
+    <h3>📶 2. WiFi连接</h3>
+    <p><b>网络名称（SSID）:</b> FriendshipHotel</p>
+    <p><b>连接方式:</b> 手机短信验证（需中国大陆手机号）</p>
+    <p><b>覆盖范围:</b> 全酒店客房及公共区域</p>
+    <div class="important-note">
+        <b>注意：</b>验证码5分钟内有效。
+    </div>
+</div>
+
+<div class="section" id="facilities">
+    <div class="active-indicator"></div>
+    <h3>🏊 3. 设施与电梯</h3>
+    <p><b>需携带房卡使用:</b></p>
+    <ul>
+        <li><b>康体中心:</b> 8:00-22:00开放（健身房、乒乓球室）</li>
+        <li><b>泳池:</b> 户外泳池，10:00-22:00开放，必须佩戴泳帽</li>
+        <li><b>电梯:</b> 需刷卡至入住楼层，保障住客安全</li>
+    </ul>
+    <div class="important-note">
+        <b>安全提示：</b>使用泳池时请注意安全，儿童需有成人陪同。泳池深度1.2-2.5米，请根据自身情况选择合适区域。
+    </div>
+</div>
+
+<div class="section" id="room">
+    <div class="active-indicator"></div>
+    <h3>🚿 4. 房间设备</h3>
+    <p><b>房间电话:</b> 拨打楼号+房间号（例如：1号楼101房间拨打10101）</p>
+    <p><b>前台服务:</b> 拨"300"（24小时服务）</p>
+    <p><b>其他设备:</b> 房间内提供电热水壶、吹风机、保险箱等</p>
+</div>
+
+<div class="section" id="takeout">
+    <div class="active-indicator"></div>
+    <h3>🍱 5. 外卖服务</h3>
+    <p><b>领取点:</b> 一楼大堂外卖暂存栏处</p>
+    <p><b>领取时间:</b> 全天24小时可领取</p>
+    <p><b>注意事项:</b> 外卖食品请勿带入餐厅区域，建议在房间内用餐</p>
+    <div class="important-note">
+        <b>提示：</b>为保障食品安全，外卖暂存时间不超过2小时，请及时领取。
+    </div>
+</div>
+
+<div class="section" id="contact">
+    <div class="active-indicator"></div>
+    <h3>📞 6. 联系服务</h3>
+    <p><b>前台服务:</b> 拨"300"（24小时服务，咨询、叫醒、行李协助等）</p>
+    <p><b>客房服务:</b> 拨"80650"（布草补充、物品借用、房间清洁等）</p>
+    <p><b>总机服务:</b> 拨"93"（联系总机转接相关部门）</p>
+    <div class="important-note">
+        <b>服务时间：</b>客房服务时间为8:00-22:00，其他时间如有紧急需求请拨打前台电话300。
+    </div>
+</div>
+
+<div class="footer">
+    <p><b>📍 地址：</b>北京市海淀区中关村南大街1号（近人民大学地铁站）</p>
+    <p><b>☎ 电话：</b>(86-10) 6849 8888</p>
+    <p><b>🕒 入住/退房：</b>入住时间14:00后，退房时间12:00前</p>
+    <p style="margin-top: 20px; color: #888; font-size: 0.85rem;">
+        © 2025 北京友谊宾馆 版权所有 | 最终解释权归北京友谊宾馆所有
+    </p>
+    <p style="margin-top: 10px;">祝您入住愉快！</p>
+</div>
+
+<a href="#" class="back-to-top" id="backToTop" aria-label="回到顶部">↑</a>
+
+<script>
+// 回到顶部按钮
+const backToTop = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+    if (window.pageYOffset > 300) {
+        backToTop.classList.add('visible');
+    } else {
+        backToTop.classList.remove('visible');
+    }
+});
+
+backToTop.addEventListener('click', (e) => {
+    e.preventDefault();
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+});
+
+// 平滑滚动到锚点
+document.querySelectorAll('.quick-nav a, .back-to-top').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href === '#') return;
+        
+        e.preventDefault();
+        const targetId = href.substring(1);
+        const targetElement = document.getElementById(targetId);
+        
+        if (targetElement) {
+            window.scrollTo({
+                top: targetElement.offsetTop - 80,
+                behavior: 'smooth'
+            });
+            
+            // 更新URL哈希
+            history.pushState(null, null, href);
+        }
+    });
+});
+
+// 滚动时高亮当前区域
+const sections = document.querySelectorAll('.section');
+const quickNav = document.getElementById('quickNav');
+
+window.addEventListener('scroll', () => {
+    let currentSection = '';
+    const scrollPosition = window.scrollY + 100;
+    
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        
+        if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+            currentSection = section.getAttribute('id');
+        }
+    });
+    
+    // 更新导航链接的活跃状态
+    document.querySelectorAll('.quick-nav a').forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${currentSection}`) {
+            link.classList.add('active');
+            link.style.background = 'var(--primary-color)';
+            link.style.color = 'white';
+        } else {
+            link.style.background = '';
+            link.style.color = '';
+        }
+    });
+    
+    // 更新区域指示器
+    sections.forEach(section => {
+        section.classList.remove('active');
+        if (section.getAttribute('id') === currentSection) {
+            section.classList.add('active');
+        }
+    });
+    
+    // 固定导航栏
+    if (window.scrollY > 200) {
+        quickNav.classList.add('sticky');
+    } else {
+        quickNav.classList.remove('sticky');
+    }
+});
+
+// 移动端section展开/收起功能优化
+document.querySelectorAll('.section h3').forEach(header => {
+    header.style.cursor = 'pointer';
+    
+    header.addEventListener('click', function() {
+        if (window.innerWidth <= 768) {
+            const content = this.parentElement;
+            const wasCollapsed = content.classList.contains('collapsed');
+            
+            if (wasCollapsed) {
+                // 展开
+                content.style.maxHeight = content.scrollHeight + 'px';
+                content.classList.remove('collapsed');
+            } else {
+                // 收起
+                content.style.maxHeight = '80px';
+                content.classList.add('collapsed');
+            }
+        }
+    });
+});
+
+// 页面加载时，设置移动端section的初始状态
+window.addEventListener('load', function() {
+    if (window.innerWidth <= 768) {
+        document.querySelectorAll('.section').forEach(section => {
+            section.style.maxHeight = section.scrollHeight + 'px';
+            section.style.transition = 'max-height 0.4s ease';
+        });
+    }
+    
+    // 检查URL哈希并滚动到对应区域
+    const hash = window.location.hash;
+    if (hash) {
+        const targetElement = document.getElementById(hash.substring(1));
+        if (targetElement) {
+            setTimeout(() => {
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            }, 100);
+        }
+    }
+});
+
+// 响应式调整
+window.addEventListener('resize', function() {
+    if (window.innerWidth > 768) {
+        // 在桌面端，确保所有section都是展开状态
+        document.querySelectorAll('.section').forEach(section => {
+            section.style.maxHeight = '';
+            section.classList.remove('collapsed');
+        });
+    } else {
+        // 在移动端，应用展开状态
+        document.querySelectorAll('.section').forEach(section => {
+            if (!section.classList.contains('collapsed')) {
+                section.style.maxHeight = section.scrollHeight + 'px';
+            }
+        });
+    }
+});
+</script>
+</body>
+</html>
